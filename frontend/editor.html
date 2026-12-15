@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3.8.56/build/css/index.min.css">
+  <link rel="stylesheet" href="/vendor/simple-keyboard/index.css">
   <style>
     :root {
       --pink: #ff48b0;
@@ -34,7 +34,6 @@
       padding: 16px 16px 48px;
       user-select: none;
     }
-    body.kb-open { padding-bottom: 245px; }
 
     /* Freeform Background Shapes */
     .collage-bg {
@@ -46,19 +45,23 @@
     }
     .shape-triangle {
       position: absolute;
-      top: 10px;
+      top: -4px;
       left: max(8px, calc(50% - 340px));
       width: 92px;
       height: 92px;
       transform: rotate(-78.4deg);
+      animation: floatTriangle 9s ease-in-out infinite;
+      will-change: transform;
     }
     .shape-circle-left {
       position: absolute;
-      top: 170px;
+      top: 52px;
       left: -88px;
       width: 175px;
       height: 175px;
       transform: rotate(5.8deg);
+      animation: floatCircleLeft 12s ease-in-out infinite;
+      will-change: transform;
     }
     .shape-circle-right {
       position: absolute;
@@ -67,6 +70,97 @@
       width: 175px;
       height: 175px;
       transform: rotate(5.8deg);
+      animation: floatCircleRight 14s ease-in-out infinite;
+      will-change: transform;
+    }
+    .bg-floral-left,
+    .bg-floral-right {
+      --floral-w: clamp(210px, 25vw, 320px);
+      --floral-gap: clamp(135px, 27vw, 340px);
+      --floral-v: clamp(190px, 28vh, 260px);
+      position: absolute;
+      width: var(--floral-w);
+      aspect-ratio: 233 / 346;
+      height: auto;
+      user-select: none;
+      will-change: transform;
+    }
+    .bg-floral-left {
+      right: calc(50% + var(--floral-gap));
+      bottom: calc(50% - var(--floral-v));
+      animation: swayFloralLeft 10s ease-in-out infinite;
+    }
+    .bg-floral-right {
+      left: calc(50% + var(--floral-gap));
+      top: calc(50% - var(--floral-v));
+      transform: rotate(180deg);
+      animation: swayFloralRight 10s ease-in-out infinite;
+    }
+
+    @keyframes floatTriangle {
+      0%, 100% { transform: rotate(-78.4deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(-73deg) translate3d(5px, -8px, 0); }
+    }
+    @keyframes floatCircleLeft {
+      0%, 100% { transform: rotate(5.8deg) translate3d(0, 0, 0) scale(1); }
+      50% { transform: rotate(10deg) translate3d(8px, -12px, 0) scale(1.04); }
+    }
+    @keyframes floatCircleRight {
+      0%, 100% { transform: rotate(5.8deg) translate3d(0, 0, 0) scale(1); }
+      50% { transform: rotate(1deg) translate3d(-10px, 10px, 0) scale(1.05); }
+    }
+    @keyframes swayFloralLeft {
+      0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(1.5deg) translate3d(4px, -6px, 0); }
+    }
+    @keyframes swayFloralRight {
+      0%, 100% { transform: rotate(180deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(181.5deg) translate3d(4px, -6px, 0); }
+    }
+    @keyframes deckPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pinPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes floatTriangle {
+      0%, 100% { transform: rotate(-78.4deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(-73deg) translate3d(5px, -8px, 0); }
+    }
+    @keyframes floatCircleLeft {
+      0%, 100% { transform: rotate(5.8deg) translate3d(0, 0, 0) scale(1); }
+      50% { transform: rotate(10deg) translate3d(8px, -12px, 0) scale(1.04); }
+    }
+    @keyframes floatCircleRight {
+      0%, 100% { transform: rotate(5.8deg) translate3d(0, 0, 0) scale(1); }
+      50% { transform: rotate(1deg) translate3d(-10px, 10px, 0) scale(1.05); }
+    }
+    @keyframes deckPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pinPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(4px); }
     }
 
     .wrap {
@@ -103,10 +197,19 @@
       border: 2px solid var(--black);
       background: var(--white);
       color: var(--black);
+      box-shadow: 3px 3px 0 var(--black);
       cursor: pointer;
       touch-action: manipulation;
+      transition: transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.14s ease, background-color 0.12s ease;
     }
-    button:active { transform: translate(1px, 1px); }
+    button:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--black);
+    }
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--black);
+    }
     button.primary {
       background: var(--yellow);
       color: var(--black);
@@ -116,6 +219,10 @@
       color: var(--yellow);
       padding: 6px 10px;
       font-size: 12px;
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+    button.danger:hover {
+      box-shadow: 3px 3px 0 var(--pink);
     }
 
     /* 8-Digit Passcode Lock */
@@ -124,9 +231,14 @@
       margin: 22px auto;
       background: var(--blue);
       border: 2px solid var(--black);
+      box-shadow: 6px 6px 0 var(--black);
       padding: 18px;
       text-align: center;
       color: var(--white);
+      animation: deckPop 0.45s cubic-bezier(0.22, 1.22, 0.36, 1) both;
+    }
+    #lock-screen.shake {
+      animation: shakeError 0.36s ease;
     }
     .pin-display {
       background: var(--black);
@@ -138,6 +250,10 @@
       min-height: 46px;
       margin: 12px 0;
       color: var(--yellow);
+      transition: border-color 0.18s ease;
+    }
+    .pin-display.pulse {
+      animation: pinPulse 0.16s ease;
     }
     .keypad {
       display: grid;
@@ -153,10 +269,14 @@
     }
 
     /* Editor Composer */
-    #editor-deck { display: none; }
+    #editor-deck {
+      display: none;
+      animation: deckPop 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+    }
     .composer {
       background: var(--blue);
       border: 2px solid var(--black);
+      box-shadow: 6px 6px 0 var(--black);
       padding: 14px;
       margin-bottom: 22px;
     }
@@ -171,16 +291,20 @@
       padding: 10px 12px;
       margin-bottom: 10px;
       user-select: text;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
     }
     input { color: var(--white); font-family: "Lato", system-ui, sans-serif; font-weight: 700; }
     input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.78); }
-    input:focus, textarea:focus { outline: none; border-color: var(--yellow); }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--yellow);
+      box-shadow: 3px 3px 0 var(--black);
+    }
     textarea { min-height: 125px; resize: vertical; line-height: 1.45; }
-    .composer-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .composer-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
 
-    /* Bottom-Docked Keyboard Dock */
+    /* Bottom-Docked Simple-Keyboard Container */
     #kb-dock {
-      display: none;
       position: fixed;
       left: 0;
       right: 0;
@@ -189,40 +313,84 @@
       background: var(--blue);
       border-top: 2px solid var(--black);
       padding: 6px 8px 8px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.18s ease, visibility 0.28s ease;
     }
-    #kb-dock.open { display: block; }
+    #kb-dock.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
     .kb-bar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 6px;
-      padding: 0 4px;
-      font-size: 11px;
-      color: var(--white);
+      max-width: 860px;
+      margin: 0 auto 8px;
+      padding: 2px 2px 0;
     }
-    .kb-bar button { padding: 4px 10px; font-size: 11px; }
+    .kb-bar button {
+      padding: 8px 22px;
+      min-width: 96px;
+      min-height: 36px;
+      font-size: 13px;
+      background: var(--yellow);
+      color: var(--black);
+      box-shadow: 2px 2px 0 var(--black);
+    }
 
-    /* Simple-Keyboard Zine Skin Override */
+    /* Simple-Keyboard Zine Theme Overrides */
     .simple-keyboard.hg-theme-default {
+      max-width: 860px;
+      margin: 0 auto;
       background-color: transparent;
+      border-radius: 0;
       padding: 0;
+      font-family: "Roboto Mono", ui-monospace, monospace;
+    }
+    .simple-keyboard.hg-theme-default .hg-row:not(:last-child) {
+      margin-bottom: 4px;
+    }
+    .simple-keyboard.hg-theme-default .hg-row .hg-button:not(:last-child) {
+      margin-right: 4px;
     }
     .simple-keyboard.hg-theme-default .hg-button {
       background: var(--white);
       color: var(--black);
       border: 2px solid var(--black);
-      border-bottom-color: var(--black);
+      border-bottom: 2px solid var(--black);
       border-radius: 0;
       box-shadow: none;
-      height: 36px;
+      height: 38px;
       font-family: "Roboto Mono", ui-monospace, monospace;
       font-size: 13px;
       font-weight: 700;
+      padding: 2px 4px;
+      transition: transform 0.08s ease, background-color 0.1s ease;
     }
-    .simple-keyboard.hg-theme-default .hg-button:active,
-    .simple-keyboard.hg-theme-default .hg-activeButton {
+    .simple-keyboard.hg-theme-default .hg-button.hg-activeButton,
+    .simple-keyboard.hg-theme-default .hg-button:active {
       background: var(--yellow);
-      border-color: var(--black);
+      color: var(--black);
+      transform: scale(0.95);
+    }
+    .simple-keyboard.hg-theme-default .hg-button.hg-highlight {
+      background: var(--green);
+      color: var(--black);
+    }
+    .simple-keyboard.hg-theme-default .hg-button[data-skbtn="{space}"] {
+      flex-grow: 4;
+      min-width: 140px;
+    }
+    .simple-keyboard.hg-theme-default .hg-button[data-skbtn="{enter}"] {
+      background: var(--yellow);
+    }
+    .simple-keyboard.hg-theme-default .hg-button.kb-active-mod {
+      background: var(--green);
       color: var(--black);
     }
 
@@ -243,10 +411,25 @@
       gap: 10px;
       background: var(--blue);
       border: 2px solid var(--black);
+      box-shadow: 4px 4px 0 var(--black);
       color: var(--yellow);
       padding: 10px 14px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 13px;
+      animation: deckPop 0.35s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .manage-item:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--black);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -261,6 +444,8 @@
     <svg class="shape-circle-right" viewBox="0 0 512 512" preserveAspectRatio="none">
       <circle cx="256" cy="256" r="256" fill="#3255a4"></circle>
     </svg>
+    <img class="bg-floral-left" src="/assets/floral-swirl.png" alt="" draggable="false">
+    <img class="bg-floral-right" src="/assets/floral-swirl.png" alt="" draggable="false">
   </div>
 
   <div class="wrap">
@@ -284,7 +469,6 @@
         <input type="text" id="post-title" placeholder="Day / Entry title..." maxlength="140">
         <textarea id="post-body" placeholder="Write a note for today..."></textarea>
         <div class="composer-actions">
-          <button type="button" id="kb-toggle-btn" onclick="toggleKeyboard()">Keyboard</button>
           <span id="pub-status" style="font-size:12px; color:var(--yellow); font-weight:700;"></span>
           <button type="button" class="primary" onclick="publishPost()">Save Entry</button>
         </div>
@@ -297,34 +481,32 @@
 
   <div id="kb-dock">
     <div class="kb-bar">
-      <span id="kb-target-label">Typing into: Title</span>
-      <button type="button" onclick="setKeyboardOpen(false)">Hide</button>
+      <button type="button" id="kb-done-btn" onclick="dismissKeyboard()">Done</button>
     </div>
     <div class="simple-keyboard" id="simple-keyboard"></div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/simple-keyboard@3.8.56/build/index.min.js"></script>
+  <script src="/vendor/simple-keyboard/index.min.js"></script>
   <script>
     const PIN_LEN = 8;
     let pinBuffer = "";
     let isUnlocked = false;
     let activeInput = null;
-    let shiftOn = false;
     let kbInstance = null;
+    let activeLayout = "default";
 
     const titleEl = () => document.getElementById("post-title");
     const bodyEl = () => document.getElementById("post-body");
-
-    function focusField(el) {
-      activeInput = el;
-      const lbl = document.getElementById("kb-target-label");
-      if (lbl) lbl.textContent = el.id === "post-title" ? "Typing into: Title" : "Typing into: Entry";
-    }
+    const dockEl = () => document.getElementById("kb-dock");
 
     function renderPinDots() {
       const filled = "●".repeat(pinBuffer.length);
       const empty = "○".repeat(PIN_LEN - pinBuffer.length);
-      document.getElementById("pin-dots").textContent = filled + empty;
+      const dots = document.getElementById("pin-dots");
+      dots.textContent = filled + empty;
+      dots.classList.remove("pulse");
+      void dots.offsetWidth;
+      dots.classList.add("pulse");
     }
 
     function buildKeypad() {
@@ -383,16 +565,19 @@
       renderPinDots();
       if (res.ok) {
         showEditor();
-      } else if (res.status === 429) {
-        document.getElementById("pin-error").textContent = "Too many attempts. Wait 60s.";
       } else {
-        document.getElementById("pin-error").textContent = "Incorrect passcode.";
+        const lockEl = document.getElementById("lock-screen");
+        lockEl.classList.remove("shake");
+        void lockEl.offsetWidth;
+        lockEl.classList.add("shake");
+        document.getElementById("pin-error").textContent =
+          res.status === 429 ? "Too many attempts. Wait 60s." : "Incorrect passcode.";
       }
     }
 
     async function lockTerminal() {
       await fetch("/api/auth/logout", { method: "POST" });
-      setKeyboardOpen(false);
+      dismissKeyboard();
       isUnlocked = false;
       pinBuffer = "";
       renderPinDots();
@@ -406,7 +591,6 @@
       document.getElementById("lock-screen").style.display = "none";
       document.getElementById("editor-deck").style.display = "block";
       document.getElementById("lock-btn").style.display = "inline-block";
-      focusField(titleEl());
       loadManageList();
     }
 
@@ -426,6 +610,11 @@
       if (res.ok) {
         tInput.value = "";
         bInput.value = "";
+        if (kbInstance) {
+          kbInstance.clearInput("post-title");
+          kbInstance.clearInput("post-body");
+        }
+        dismissKeyboard();
         statusEl.textContent = "Saved";
         setTimeout(() => { statusEl.textContent = ""; }, 2200);
         loadManageList();
@@ -441,9 +630,10 @@
       const res = await fetch("/api/posts");
       const data = await res.json();
       container.innerHTML = "";
-      (data.posts || []).forEach((post) => {
+      (data.posts || []).forEach((post, idx) => {
         const row = document.createElement("div");
         row.className = "manage-item";
+        row.style.animationDelay = `${Math.min(idx * 45, 300)}ms`;
 
         const label = document.createElement("span");
         label.textContent = `${post.title} (${post.created_at})`;
@@ -461,118 +651,229 @@
       });
     }
 
+    function ensureInputVisibleAboveKeyboard(el) {
+      const dock = dockEl();
+      if (!el || !dock.classList.contains("open")) return;
+
+      const dockHeight = dock.offsetHeight;
+      document.body.style.paddingBottom = `${dockHeight + 28}px`;
+
+      requestAnimationFrame(() => {
+        const targetDockTop = window.innerHeight - dock.offsetHeight;
+        const rect = el.getBoundingClientRect();
+        const margin = 16;
+        const maxBottom = targetDockTop - margin;
+
+        if (rect.bottom > maxBottom) {
+          const neededScroll = rect.bottom - maxBottom;
+          const maxSafeScroll = Math.max(0, rect.top - margin);
+          window.scrollBy({
+            top: Math.min(neededScroll, maxSafeScroll),
+            behavior: "smooth"
+          });
+        } else if (rect.top < margin) {
+          window.scrollBy({
+            top: rect.top - margin,
+            behavior: "smooth"
+          });
+        }
+      });
+    }
+
+    function ensureInputVisibleAboveKeyboard(el) {
+      const dock = dockEl();
+      if (!el || !dock.classList.contains("open")) return;
+
+      const dockHeight = dock.offsetHeight;
+      document.body.style.paddingBottom = `${dockHeight + 28}px`;
+
+      requestAnimationFrame(() => {
+        const targetDockTop = window.innerHeight - dock.offsetHeight;
+        const rect = el.getBoundingClientRect();
+        const margin = 16;
+        const maxBottom = targetDockTop - margin;
+
+        if (rect.bottom > maxBottom) {
+          const neededScroll = rect.bottom - maxBottom;
+          const maxSafeScroll = Math.max(0, rect.top - margin);
+          window.scrollBy({
+            top: Math.min(neededScroll, maxSafeScroll),
+            behavior: "smooth"
+          });
+        } else if (rect.top < margin) {
+          window.scrollBy({
+            top: rect.top - margin,
+            behavior: "smooth"
+          });
+        }
+      });
+    }
+
     function setKeyboardOpen(open) {
-      const dock = document.getElementById("kb-dock");
+      const dock = dockEl();
       dock.classList.toggle("open", open);
-      document.body.classList.toggle("kb-open", open);
-    }
-
-    function toggleKeyboard() {
-      const open = !document.getElementById("kb-dock").classList.contains("open");
-      setKeyboardOpen(open);
-    }
-
-    function insertTextAtCursor(ch) {
-      if (!activeInput) focusField(bodyEl());
-      const start = activeInput.selectionStart ?? activeInput.value.length;
-      const end = activeInput.selectionEnd ?? activeInput.value.length;
-      const val = activeInput.value;
-      activeInput.value = val.slice(0, start) + ch + val.slice(end);
-      activeInput.selectionStart = activeInput.selectionEnd = start + ch.length;
-      activeInput.focus();
-    }
-
-    function handleKeyButton(button) {
-      if (!activeInput) focusField(bodyEl());
-      const start = activeInput.selectionStart ?? activeInput.value.length;
-      const end = activeInput.selectionEnd ?? activeInput.value.length;
-      const val = activeInput.value;
-
-      if (button === "{bksp}") {
-        if (start > 0) {
-          activeInput.value = val.slice(0, start - 1) + val.slice(end);
-          activeInput.selectionStart = activeInput.selectionEnd = start - 1;
-        }
-      } else if (button === "{enter}") {
-        insertTextAtCursor("\n");
-        return;
-      } else if (button === "{space}") {
-        insertTextAtCursor(" ");
-        return;
-      } else if (button === "{shift}" || button === "{lock}") {
-        shiftOn = !shiftOn;
-        if (kbInstance) {
-          kbInstance.setOptions({ layoutName: shiftOn ? "shift" : "default" });
-        }
-        return;
-      } else if (button === "{tab}") {
-        insertTextAtCursor("  ");
-        return;
-      } else {
-        const ch = shiftOn ? button.toUpperCase() : button;
-        insertTextAtCursor(ch);
-        if (shiftOn && button.length === 1) {
-          shiftOn = false;
-          if (kbInstance) kbInstance.setOptions({ layoutName: "default" });
-        }
-        return;
+      if (!open) {
+        document.body.style.paddingBottom = "";
+      } else if (activeInput) {
+        ensureInputVisibleAboveKeyboard(activeInput);
       }
-      activeInput.focus();
+    }
+
+    function dismissKeyboard() {
+      setKeyboardOpen(false);
+      if (activeInput) activeInput.blur();
+      activeInput = null;
+    }
+
+    function setLayout(name) {
+      activeLayout = name;
+      if (!kbInstance) return;
+      kbInstance.setOptions({ layoutName: name });
+      document.querySelectorAll(".kb-active-mod").forEach((el) => el.classList.remove("kb-active-mod"));
+      if (name === "shift") {
+        document.querySelectorAll('[data-skbtn="{shift}"]').forEach((el) => el.classList.add("kb-active-mod"));
+      } else if (name === "caps") {
+        document.querySelectorAll('[data-skbtn="{lock}"]').forEach((el) => el.classList.add("kb-active-mod"));
+      }
+    }
+
+    function syncKeyboardToInput(el) {
+      if (!el || !kbInstance) return;
+      activeInput = el;
+      const isBody = el.id === "post-body";
+
+      kbInstance.setOptions({
+        inputName: el.id,
+        newLineOnEnter: isBody
+      });
+      kbInstance.setInput(el.value, el.id);
+      if (typeof el.selectionStart === "number") {
+        kbInstance.setCaretPosition(el.selectionStart, el.selectionEnd ?? el.selectionStart);
+      }
+
+      setKeyboardOpen(true);
+      ensureInputVisibleAboveKeyboard(el);
     }
 
     function initKeyboardLibrary() {
-      const layout = {
-        default: [
-          "1 2 3 4 5 6 7 8 9 0 -",
-          "q w e r t y u i o p",
-          "a s d f g h j k l '",
-          "{shift} z x c v b n m , . {bksp}",
-          "{space} {enter}"
-        ],
-        shift: [
-          "! @ # $ % ^ & * ( ) _",
-          "Q W E R T Y U I O P",
-          "A S D F G H J K L \"",
-          "{shift} Z X C V B N M ? ! {bksp}",
-          "{space} {enter}"
-        ]
-      };
-
-      if (window.SimpleKeyboard && window.SimpleKeyboard.default) {
-        kbInstance = new window.SimpleKeyboard.default("#simple-keyboard", {
-          layout,
-          display: {
-            "{bksp}": "⌫",
-            "{enter}": "⏎",
-            "{shift}": "⇧",
-            "{space}": "Space"
-          },
-          onMouseDown: (e) => e.preventDefault(),
-          onChange: () => {},
-          onKeyPress: (btn) => handleKeyButton(btn)
-        });
-      } else {
-        const host = document.getElementById("simple-keyboard");
-        layout.default.forEach((rowStr) => {
-          const row = document.createElement("div");
-          row.style.cssText = "display:flex;gap:4px;justify-content:center;margin-bottom:4px;";
-          rowStr.split(" ").forEach((k) => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.textContent = k === "{bksp}" ? "⌫" : k === "{enter}" ? "⏎" : k === "{shift}" ? "⇧" : k === "{space}" ? "Space" : k;
-            b.style.flex = k === "{space}" ? "4" : "1";
-            b.addEventListener("mousedown", (e) => e.preventDefault());
-            b.onclick = () => handleKeyButton(k);
-            row.appendChild(b);
-          });
-          host.appendChild(row);
-        });
+      const Keyboard = window.SimpleKeyboard && (window.SimpleKeyboard.default || window.SimpleKeyboard);
+      if (!Keyboard) {
+        console.error("SimpleKeyboard failed to load from /vendor/simple-keyboard/index.min.js");
+        return;
       }
+
+      kbInstance = new Keyboard(".simple-keyboard", {
+        inputName: "post-title",
+        newLineOnEnter: false,
+        tabCharOnTab: true,
+        physicalKeyboardHighlight: true,
+        physicalKeyboardHighlightPreventDefault: false,
+        preventMouseDownDefault: true,
+        stopMouseDownPropagation: true,
+        mergeDisplay: true,
+        layout: {
+          default: [
+            "` 1 2 3 4 5 6 7 8 9 0 - = {bksp}",
+            "{tab} q w e r t y u i o p [ ] \\",
+            "{lock} a s d f g h j k l ; ' {enter}",
+            "{shift} z x c v b n m , . / {shift}",
+            "{space}"
+          ],
+          shift: [
+            "~ ! @ # $ % ^ & * ( ) _ + {bksp}",
+            "{tab} Q W E R T Y U I O P { } |",
+            "{lock} A S D F G H J K L : \" {enter}",
+            "{shift} Z X C V B N M < > ? {shift}",
+            "{space}"
+          ],
+          caps: [
+            "` 1 2 3 4 5 6 7 8 9 0 - = {bksp}",
+            "{tab} Q W E R T Y U I O P [ ] \\",
+            "{lock} A S D F G H J K L ; ' {enter}",
+            "{shift} Z X C V B N M , . / {shift}",
+            "{space}"
+          ]
+        },
+        display: {
+          "{bksp}": "⌫",
+          "{enter}": "⏎",
+          "{shift}": "⇧",
+          "{lock}": "Caps",
+          "{tab}": "Tab",
+          "{space}": "Space"
+        },
+        onChange: (input) => {
+          if (!activeInput) return;
+          activeInput.value = input;
+          const pos = kbInstance.getCaretPosition();
+          const posEnd = kbInstance.getCaretPositionEnd();
+          if (typeof pos === "number") {
+            activeInput.setSelectionRange(pos, typeof posEnd === "number" ? posEnd : pos);
+          }
+          activeInput.focus();
+          ensureInputVisibleAboveKeyboard(activeInput);
+        },
+        onKeyPress: (button) => {
+          if (button === "{shift}") {
+            setLayout(activeLayout === "shift" ? "default" : "shift");
+            return;
+          }
+          if (button === "{lock}") {
+            setLayout(activeLayout === "caps" ? "default" : "caps");
+            return;
+          }
+          if (button === "{enter}" && activeInput && activeInput.id === "post-title") {
+            const next = bodyEl();
+            next.focus();
+            syncKeyboardToInput(next);
+            return;
+          }
+          if (activeLayout === "shift" && !button.startsWith("{")) {
+            setLayout("default");
+          }
+        }
+      });
+
+      [titleEl(), bodyEl()].forEach((el) => {
+        el.addEventListener("focus", () => syncKeyboardToInput(el));
+        el.addEventListener("click", () => syncKeyboardToInput(el));
+        el.addEventListener("input", () => {
+          if (!kbInstance) return;
+          kbInstance.setInput(el.value, el.id);
+          if (typeof el.selectionStart === "number") {
+            kbInstance.setCaretPosition(el.selectionStart, el.selectionEnd ?? el.selectionStart);
+          }
+          ensureInputVisibleAboveKeyboard(el);
+        });
+        el.addEventListener("keyup", () => {
+          if (!kbInstance || activeInput !== el) return;
+          if (typeof el.selectionStart === "number") {
+            kbInstance.setCaretPosition(el.selectionStart, el.selectionEnd ?? el.selectionStart);
+          }
+        });
+      });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (!isUnlocked || !dockEl().classList.contains("open")) return;
+        const target = e.target;
+        if (
+          target === titleEl() ||
+          target === bodyEl() ||
+          dockEl().contains(target)
+        ) {
+          return;
+        }
+        setKeyboardOpen(false);
+      });
+
+      window.addEventListener("resize", () => {
+        if (activeInput && dockEl().classList.contains("open")) {
+          ensureInputVisibleAboveKeyboard(activeInput);
+        }
+      });
     }
 
     (async function init() {
-      titleEl().addEventListener("focus", (e) => focusField(e.target));
-      bodyEl().addEventListener("focus", (e) => focusField(e.target));
       buildKeypad();
       initKeyboardLibrary();
       try {
@@ -586,6 +887,6 @@
       }
     })();
   </script>
-  <script src="switcher.js"></script>
+  <script src="switcher.js?v=2"></script>
 </body>
 </html>

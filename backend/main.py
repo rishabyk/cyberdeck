@@ -4,6 +4,7 @@ import secrets
 import sqlite3
 import time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -22,12 +23,22 @@ except ImportError:
 
 app = FastAPI(title="Cyberdeck FastAPI")
 
+
+@app.middleware("http")
+async def disable_static_cache(request: Request, call_next):
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    return response
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "diary.db")
 FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, "../frontend"))
 EDITOR_HTML_PATH = os.path.join(FRONTEND_DIR, "editor.html")
 EDITOR_HTML_REALPATH = os.path.realpath(EDITOR_HTML_PATH)
 COOKIE_NAME = "cyberdeck_session"
+PACIFIC_TZ = ZoneInfo("America/Los_Angeles")
+DISPLAY_TS_FORMAT = "%m/%d/%Y %I:%M %p %Z"
 SESSION_TTL_SECONDS = 60 * 60 * 12
 MAX_FAILED_ATTEMPTS = 5
 LOCKOUT_SECONDS = 60
@@ -127,6 +138,20 @@ class PostPayload(BaseModel):
     body: str = Field(..., min_length=1, max_length=20000)
 
 
+def format_pacific_timestamp(raw_ts: str) -> str:
+    """Convert stored UTC or ISO timestamps into MM/DD/YYYY Pacific Time."""
+    for fmt in (DISPLAY_TS_FORMAT, "%Y-%m-%d %H:%M %Z", "%Y-%m-%d %H:%M"):
+        try:
+            dt = datetime.strptime(raw_ts, fmt)
+            if fmt == DISPLAY_TS_FORMAT:
+                return raw_ts
+            dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(PACIFIC_TZ).strftime(DISPLAY_TS_FORMAT)
+        except ValueError:
+            continue
+    return raw_ts
+
+
 @app.get("/api/health")
 def health():
     return {"status": "online", "app": "cyberdeck", "port": 8001}
@@ -140,7 +165,12 @@ def list_posts():
         rows = conn.execute(
             "SELECT id, title, body, created_at FROM posts ORDER BY id DESC"
         ).fetchall()
-    return {"posts": [dict(row) for row in rows]}
+    posts = []
+    for row in rows:
+        item = dict(row)
+        item["created_at"] = format_pacific_timestamp(item["created_at"])
+        posts.append(item)
+    return {"posts": posts}
 
 
 # --- Cyberdeck-Only Auth & Write Endpoints ---
@@ -202,7 +232,7 @@ def create_post(payload: PostPayload):
     if not title or not body:
         raise HTTPException(status_code=400, detail="Title and body cannot be blank.")
 
-    created_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    created_at = datetime.now(PACIFIC_TZ).strftime(DISPLAY_TS_FORMAT)
     with sqlite3.connect(DB_PATH) as conn:
         cursor = conn.execute(
             "INSERT INTO posts (title, body, created_at) VALUES (?, ?, ?)",

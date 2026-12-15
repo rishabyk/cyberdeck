@@ -43,19 +43,23 @@
     }
     .shape-triangle {
       position: absolute;
-      top: 42px;
+      top: 22px;
       left: max(12px, calc(50% - 260px));
       width: 104px;
       height: 104px;
       transform: rotate(-78.4deg);
+      animation: floatTriangle 9s ease-in-out infinite;
+      will-change: transform;
     }
     .shape-circle-left {
       position: absolute;
-      top: 190px;
+      top: 64px;
       left: -82px;
       width: 187px;
       height: 187px;
       transform: rotate(5.8deg);
+      animation: floatCircleLeft 12s ease-in-out infinite;
+      will-change: transform;
     }
     .shape-circle-right {
       position: absolute;
@@ -64,13 +68,67 @@
       width: 187px;
       height: 187px;
       transform: rotate(5.8deg);
+      animation: floatCircleRight 14s ease-in-out infinite;
+      will-change: transform;
+    }
+    .bg-floral-left,
+    .bg-floral-right {
+      --floral-w: clamp(220px, 40vw, 330px);
+      --floral-gap: clamp(135px, 27vw, 340px);
+      --floral-v: clamp(190px, 28vh, 265px);
+      position: absolute;
+      width: var(--floral-w);
+      aspect-ratio: 233 / 346;
+      height: auto;
+      user-select: none;
+      will-change: transform;
+    }
+    .bg-floral-left {
+      right: calc(50% + var(--floral-gap));
+      bottom: calc(50% - var(--floral-v));
+      animation: swayFloralLeft 10s ease-in-out infinite;
+    }
+    .bg-floral-right {
+      left: calc(50% + var(--floral-gap));
+      top: calc(50% - var(--floral-v));
+      transform: rotate(180deg);
+      animation: swayFloralRight 10s ease-in-out infinite;
+    }
+
+    @keyframes floatTriangle {
+      0%, 100% { transform: rotate(-78.4deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(-73deg) translate3d(6px, -10px, 0); }
+    }
+    @keyframes floatCircleLeft {
+      0%, 100% { transform: rotate(5.8deg) translate3d(0, 0, 0) scale(1); }
+      50% { transform: rotate(10deg) translate3d(10px, -14px, 0) scale(1.04); }
+    }
+    @keyframes floatCircleRight {
+      0%, 100% { transform: rotate(5.8deg) translate3d(0, 0, 0) scale(1); }
+      50% { transform: rotate(1deg) translate3d(-12px, 12px, 0) scale(1.05); }
+    }
+    @keyframes swayFloralLeft {
+      0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(1.5deg) translate3d(4px, -6px, 0); }
+    }
+    @keyframes swayFloralRight {
+      0%, 100% { transform: rotate(180deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(181.5deg) translate3d(4px, -6px, 0); }
+    }
+    @keyframes headerBounceIn {
+      0% { opacity: 0; transform: translateY(-14px) rotate(-1deg); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes entryReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Main Freeform Canvas */
     .canvas {
       position: relative;
       z-index: 1;
-      max-width: 720px;
+      max-width: 600px;
       margin: 0 auto;
     }
 
@@ -81,11 +139,12 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px 20px;
-      padding: 14px 8px 28px;
+      padding: 14px 0 28px;
     }
 
     .title-wrap {
       padding-left: 36px;
+      animation: headerBounceIn 0.65s cubic-bezier(0.22, 1.28, 0.36, 1) both;
     }
 
     h1 {
@@ -95,6 +154,10 @@
       line-height: 1.25;
       color: var(--black);
       letter-spacing: -0.01em;
+      transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    h1:hover {
+      transform: rotate(-1deg) scale(1.015);
     }
 
     .subtitle {
@@ -114,87 +177,100 @@
       color: var(--black);
       text-decoration: none;
       border: 2px solid var(--black);
+      box-shadow: 3px 3px 0 var(--black);
       white-space: nowrap;
-      transition: transform 0.12s ease, background-color 0.12s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.16s ease, background-color 0.15s ease;
     }
     .editor-link:hover {
       background: var(--white);
-      transform: translate(-1px, -1px);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--black);
+    }
+    .editor-link:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--black);
     }
 
     /* Entries */
     .post-list {
       display: flex;
       flex-direction: column;
-      gap: 56px;
-      margin-top: 10px;
+      gap: 26px;
+      margin-top: 8px;
     }
 
     .post-entry {
       position: relative;
+      background: rgba(50, 85, 164, 0.94);
+      border: 2px solid var(--black);
+      box-shadow: 6px 6px 0 var(--black);
+      padding: 20px 24px;
+      text-align: left;
+      animation: entryReveal 0.55s cubic-bezier(0.22, 1.15, 0.36, 1) both;
     }
 
-    .post-header-row {
+    .post-header {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding: 0 8px;
-    }
-
-    .post-meta {
-      font-family: "Roboto Mono", ui-monospace, monospace;
-      font-size: 17.6px;
-      line-height: 1.4;
-      color: var(--white);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
     }
 
     .post-title {
       font-family: "Lato", system-ui, sans-serif;
-      font-size: 17.6px;
-      font-weight: 400;
-      line-height: 1.4;
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 700;
+      line-height: 1.25;
       color: var(--white);
-      text-align: right;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .post-meta {
+      font-family: "Roboto Mono", ui-monospace, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: left;
     }
 
     .post-body {
       font-family: "Roboto Mono", ui-monospace, monospace;
-      font-size: 17.6px;
-      line-height: 1.4;
+      font-size: 16.5px;
+      font-weight: 400;
+      line-height: 1.6;
       color: var(--yellow);
       white-space: pre-wrap;
       word-break: break-word;
-      max-width: 480px;
-      margin-left: auto;
-      padding: 10px;
-    }
-
-    .post-entry + .post-entry {
-      padding-top: 32px;
-      border-top: 2px dashed rgba(255, 255, 255, 0.45);
+      text-align: left;
     }
 
     .empty {
-      max-width: 480px;
-      margin-left: auto;
-      padding: 18px 10px;
+      background: rgba(50, 85, 164, 0.94);
+      border: 2px solid var(--black);
+      box-shadow: 6px 6px 0 var(--black);
+      padding: 20px 24px;
       font-family: "Roboto Mono", ui-monospace, monospace;
-      font-size: 17.6px;
+      font-size: 16.5px;
       color: var(--white);
+      text-align: left;
     }
 
     @media (max-width: 600px) {
       body { padding: 24px 14px 64px; }
       .title-wrap { padding-left: 18px; }
       .shape-triangle {
-        top: 24px;
+        top: 10px;
         left: 10px;
         width: 82px;
         height: 82px;
       }
       .shape-circle-left {
+        top: 52px;
         width: 140px;
         height: 140px;
         left: -74px;
@@ -204,16 +280,33 @@
         height: 140px;
         right: -70px;
       }
-      .post-meta,
-      .post-title,
+      .bg-floral-left,
+      .bg-floral-right {
+        --floral-w: 220px;
+        --floral-gap: 125px;
+        --floral-v: 195px;
+        opacity: 0.85;
+      }
+      .post-entry {
+        padding: 16px 18px;
+      }
+      .post-title {
+        font-size: 21px;
+      }
+      .post-meta {
+        font-size: 13px;
+      }
       .post-body,
       .empty {
         font-size: 15.5px;
       }
-      .post-body,
-      .empty {
-        max-width: 100%;
-        margin-left: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -229,6 +322,8 @@
     <svg class="shape-circle-right" viewBox="0 0 512 512" preserveAspectRatio="none">
       <circle cx="256" cy="256" r="256" fill="#3255a4"></circle>
     </svg>
+    <img class="bg-floral-left" src="/assets/floral-swirl.png" alt="" draggable="false">
+    <img class="bg-floral-right" src="/assets/floral-swirl.png" alt="" draggable="false">
   </div>
 
   <div class="canvas">
@@ -265,28 +360,29 @@
           return;
         }
 
-        data.posts.forEach((post) => {
+        data.posts.forEach((post, idx) => {
           const entry = document.createElement("article");
           entry.className = "post-entry";
+          entry.style.animationDelay = `${Math.min(idx * 75, 450)}ms`;
 
-          const headerRow = document.createElement("div");
-          headerRow.className = "post-header-row";
-
-          const meta = document.createElement("div");
-          meta.className = "post-meta";
-          meta.textContent = `${post.created_at}`;
+          const postHeader = document.createElement("div");
+          postHeader.className = "post-header";
 
           const title = document.createElement("h2");
           title.className = "post-title";
           title.textContent = post.title;
 
-          headerRow.append(meta, title);
+          const meta = document.createElement("div");
+          meta.className = "post-meta";
+          meta.textContent = `${post.created_at}`;
+
+          postHeader.append(title, meta);
 
           const body = document.createElement("div");
           body.className = "post-body";
           body.textContent = post.body;
 
-          entry.append(headerRow, body);
+          entry.append(postHeader, body);
           list.appendChild(entry);
         });
       } catch (err) {
@@ -296,6 +392,6 @@
 
     loadPosts();
   </script>
-  <script src="switcher.js"></script>
+  <script src="switcher.js?v=2"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
   const toC = location.port === '8000';
   const name = toC ? 'CYBERDECK' : 'ARBITRATOR';
   const url = toC ? 'http://localhost:8001' : 'http://localhost:8000';
-  const HOLD_MS = 2000;
+  const HOLD_MS = 1000;
   const MOVE_LIMIT_PX = 65;
 
   document.addEventListener('dragstart', (e) => e.preventDefault(), true);
