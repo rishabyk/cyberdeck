@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>digitaldiaries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+  <style>
+    :root {
+      --pink: #ff48b0;
+      --yellow: #ffe800;
+      --green: #44d62c;
+      --blue: #3255a4;
+      --black: #000000;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; }
+    *::-webkit-scrollbar { display: none; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--pink);
+      color: var(--yellow);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.4;
+      padding: 36px 20px 80px;
+    }
+
+    /* Freeform Geometric Collage Shapes */
+    .collage-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .shape-triangle {
+      position: absolute;
+      top: 42px;
+      left: max(12px, calc(50% - 260px));
+      width: 104px;
+      height: 104px;
+      transform: rotate(-78.4deg);
+    }
+    .shape-circle-left {
+      position: absolute;
+      top: 190px;
+      left: -82px;
+      width: 187px;
+      height: 187px;
+      transform: rotate(5.8deg);
+    }
+    .shape-circle-right {
+      position: absolute;
+      bottom: 64px;
+      right: -56px;
+      width: 187px;
+      height: 187px;
+      transform: rotate(5.8deg);
+    }
+
+    /* Main Freeform Canvas */
+    .canvas {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 20px;
+      padding: 14px 8px 28px;
+    }
+
+    .title-wrap {
+      padding-left: 36px;
+    }
+
+    h1 {
+      font-family: "Lato", system-ui, -apple-system, sans-serif;
+      font-size: clamp(36px, 8.5vw, 56px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--black);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-family: "Roboto Mono", ui-monospace, monospace;
+      font-size: 15px;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    .editor-link {
+      display: none;
+      font-family: "Lato", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      background: var(--yellow);
+      color: var(--black);
+      text-decoration: none;
+      border: 2px solid var(--black);
+      white-space: nowrap;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .editor-link:hover {
+      background: var(--white);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Entries */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      margin-top: 10px;
+    }
+
+    .post-entry {
+      position: relative;
+    }
+
+    .post-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 0 8px;
+    }
+
+    .post-meta {
+      font-family: "Roboto Mono", ui-monospace, monospace;
+      font-size: 17.6px;
+      line-height: 1.4;
+      color: var(--white);
+    }
+
+    .post-title {
+      font-family: "Lato", system-ui, sans-serif;
+      font-size: 17.6px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--white);
+      text-align: right;
+    }
+
+    .post-body {
+      font-family: "Roboto Mono", ui-monospace, monospace;
+      font-size: 17.6px;
+      line-height: 1.4;
+      color: var(--yellow);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 480px;
+      margin-left: auto;
+      padding: 10px;
+    }
+
+    .post-entry + .post-entry {
+      padding-top: 32px;
+      border-top: 2px dashed rgba(255, 255, 255, 0.45);
+    }
+
+    .empty {
+      max-width: 480px;
+      margin-left: auto;
+      padding: 18px 10px;
+      font-family: "Roboto Mono", ui-monospace, monospace;
+      font-size: 17.6px;
+      color: var(--white);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 24px 14px 64px; }
+      .title-wrap { padding-left: 18px; }
+      .shape-triangle {
+        top: 24px;
+        left: 10px;
+        width: 82px;
+        height: 82px;
+      }
+      .shape-circle-left {
+        width: 140px;
+        height: 140px;
+        left: -74px;
+      }
+      .shape-circle-right {
+        width: 140px;
+        height: 140px;
+        right: -70px;
+      }
+      .post-meta,
+      .post-title,
+      .post-body,
+      .empty {
+        font-size: 15.5px;
+      }
+      .post-body,
+      .empty {
+        max-width: 100%;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="collage-bg" aria-hidden="true">
+    <svg class="shape-triangle" viewBox="0 0 512 512" preserveAspectRatio="none">
+      <polygon points="256 0, 512 512, 0 512" fill="#44d62c"></polygon>
+    </svg>
+    <svg class="shape-circle-left" viewBox="0 0 512 512" preserveAspectRatio="none">
+      <circle cx="256" cy="256" r="256" fill="#3255a4"></circle>
+    </svg>
+    <svg class="shape-circle-right" viewBox="0 0 512 512" preserveAspectRatio="none">
+      <circle cx="256" cy="256" r="256" fill="#3255a4"></circle>
+    </svg>
+  </div>
+
+  <div class="canvas">
+    <header>
+      <div class="title-wrap">
+        <h1>DearDigiDiary</h1>
+        <div class="subtitle">digitaldiaries</div>
+      </div>
+      <a href="/editor" class="editor-link" id="local-editor-btn">New Entry</a>
+    </header>
+
+    <main class="post-list" id="post-list">
+      <div class="empty">Loading entries...</div>
+    </main>
+  </div>
+
+  <script>
+    if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+      document.getElementById("local-editor-btn").style.display = "inline-block";
+    }
+
+    async function loadPosts() {
+      const list = document.getElementById("post-list");
+      try {
+        const res = await fetch("/api/posts");
+        const data = await res.json();
+        list.innerHTML = "";
+
+        if (!data.posts || data.posts.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No diary entries yet.";
+          list.appendChild(empty);
+          return;
+        }
+
+        data.posts.forEach((post) => {
+          const entry = document.createElement("article");
+          entry.className = "post-entry";
+
+          const headerRow = document.createElement("div");
+          headerRow.className = "post-header-row";
+
+          const meta = document.createElement("div");
+          meta.className = "post-meta";
+          meta.textContent = `${post.created_at}`;
+
+          const title = document.createElement("h2");
+          title.className = "post-title";
+          title.textContent = post.title;
+
+          headerRow.append(meta, title);
+
+          const body = document.createElement("div");
+          body.className = "post-body";
+          body.textContent = post.body;
+
+          entry.append(headerRow, body);
+          list.appendChild(entry);
+        });
+      } catch (err) {
+        list.innerHTML = '<div class="empty">Could not load entries right now.</div>';
+      }
+    }
+
+    loadPosts();
+  </script>
+  <script src="switcher.js"></script>
+</body>
+</html>

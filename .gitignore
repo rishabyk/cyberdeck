@@ -1,0 +1,47 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+backend/venv/
+
+# Local secrets and environment files
+.env
+.env.*
+*.env
+secrets_config.py
+**/secrets_config.py
+!secrets_config.example.py
+!backend/secrets_config.example.py
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Local SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+backend/diary.db
+
+# Editor, OS, and log files
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
